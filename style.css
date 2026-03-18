@@ -1,0 +1,145 @@
+    /* Color Palette
+   #452829 - Deep Espresso (Primary)
+   #57595B - Slate Gray (Secondary)
+   #E8D1C5 - Soft Rose-Tan (Accent)
+   #F3E8DF - Linen (Background)*/
+
+:root {
+    --primary: #452829;
+    --secondary: #57595B;
+    --accent: #E8D1C5;
+    --bg: #F3E8DF;
+    --white: #ffffff;
+    /* Professional "Ease-Out" Timing */
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --transition: all 0.4s var(--ease);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Typography */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -1px;
+    margin-bottom: 2rem;
+    color: var(--primary);
+}
+
+h2 {    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 2rem 0 1rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+
+/* Professional Form Styling */
+#eventForm {
+    background: var(--white);
+    padding: 30px;    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(69, 40, 41, 0.05);
+    transition: var(--transition);
+}
+
+#eventForm:focus-within {
+    box-shadow: 0 20px 40px rgba(69, 40, 41, 0.1);
+    transform: translateY(-2px);
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--secondary);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 8px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fafafa;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {    outline: none;
+    border-color: var(--accent);
+    background: var(--white);    box-shadow: 0 0 0 4px rgba(232, 209, 197, 0.4);
+}
+
+/* Button Interactions */
+button {
+    cursor: pointer;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button[type="submit"] {
+    background: var(--primary);
+    color: var(--bg);
+    width: 100%;
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    background: #5d3637;
+    box-shadow: 0 8px 15px rgba(69, 40, 41, 0.2);
+}
+
+#clearAllBtn {
+    background: transparent;
+    border: 1.5px solid var(--secondary);
+    color: var(--secondary);
+}
+
+#clearAllBtn:hover {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+#addSampleBtn {
+    background: var(--accent);    color: var(--primary);
+}
+
+#addSampleBtn:hover {
+    filter: brightness(0.95);
+    transform: translateY(-2px);
+}
+
+/* Event Cards Layout */
+#eventContainer {    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;    text-align: center;
+    padding: 50px;
+    background: rgba(255,255,255,0.5);
+    border: 2px dashed var(--accent);    border-radius: 12px;
+    color: var(--secondary);
+}
+
+/* DOM Demo
